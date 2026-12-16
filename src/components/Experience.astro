@@ -1,0 +1,78 @@
+---
+import { EXPERIENCES } from '../data/portfolio';
+import Icon from './icons/Icon.astro';
+---
+
+<section
+  id="experiencia"
+  aria-labelledby="experiencia-heading"
+  class="scroll-mt-24 border-t border-white/10 py-16 sm:py-20"
+>
+  <div class="mb-10 flex items-end justify-between gap-4">
+    <div>
+      <p class="font-mono text-xs font-medium tracking-widest text-sky-400 uppercase tabular-nums">
+        01 / Trayectoria
+      </p>
+      <h2
+        id="experiencia-heading"
+        class="mt-2 text-2xl font-bold tracking-tight text-balance text-zinc-100 sm:text-3xl"
+      >
+        Experiencia Laboral
+      </h2>
+    </div>
+  </div>
+
+  <ol class="relative space-y-8 border-l border-white/10 pl-7 sm:pl-9">
+    {
+      EXPERIENCES.map((item) => (
+        <li class="relative">
+          <span
+            aria-hidden="true"
+            class="absolute top-7 -left-[35px] flex size-3.5 items-center justify-center rounded-full border border-sky-400/60 bg-[#09090B] sm:-left-[43px]"
+          >
+            <span class="size-1.5 rounded-full bg-sky-400"></span>
+          </span>
+
+          <article class="rounded-2xl border border-white/10 bg-[#111114] p-6 transition-[border-color] duration-200 hover:border-white/20 sm:p-7">
+            <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-start">
+              <div class="min-w-0">
+                <h3 class="text-lg font-semibold tracking-tight text-balance text-zinc-100 sm:text-xl">
+                  {item.role}
+                </h3>
+                <p translate="no" class="mt-1 flex items-center gap-2 text-sm font-medium text-sky-300">
+                  <Icon name="briefcase" class="size-4 shrink-0 text-sky-400" />
+                  <span>{item.company}</span>
+                </p>
+              </div>
+
+              <div class="flex flex-col items-start gap-1 text-left sm:items-end sm:text-right">
+                <time
+                  datetime={item.datetime}
+                  class="inline-flex items-center rounded-full border border-white/10 bg-[#09090B] px-3 py-1 font-mono text-xs text-zinc-300 tabular-nums"
+                >
+                  {item.periodLabel}
+                </time>
+                <span class="inline-flex items-center gap-1.5 font-mono text-xs text-zinc-400">
+                  <Icon name="map-pin" class="size-3.5 shrink-0 text-zinc-400" />
+                  <span>{item.location}</span>
+                </span>
+              </div>
+            </div>
+
+            <ul class="mt-5 space-y-2.5 text-left text-sm leading-relaxed text-zinc-300 sm:text-base">
+              {item.highlights.map((highlight) => (
+                <li class="flex max-w-prose items-start gap-3">
+                  <span
+                    aria-hidden="true"
+                    class="mt-2 size-1.5 shrink-0 rounded-full bg-sky-400/80"
+                  ></span>
+                  <span class="text-pretty">{highlight}</span>
+                </li>
+              ))}
+            </ul>
+          </article>
+        </li>
+      ))
+    }
+  </ol>
+</section>

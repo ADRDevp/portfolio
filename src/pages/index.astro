@@ -1,0 +1,22 @@
+---
+import AboutBento from '../components/AboutBento.astro';
+import Experience from '../components/Experience.astro';
+import Footer from '../components/Footer.astro';
+import Hero from '../components/Hero.astro';
+import Navbar from '../components/Navbar.astro';
+import Projects from '../components/Projects.astro';
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout>
+  <Navbar />
+
+  <main id="contenido-principal" class="mx-auto max-w-5xl scroll-mt-24 px-4 sm:px-6">
+    <Hero />
+    <Experience />
+    <Projects />
+    <AboutBento />
+  </main>
+
+  <Footer />
+</Layout>

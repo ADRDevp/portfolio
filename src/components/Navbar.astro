@@ -1,0 +1,38 @@
+---
+import { NAV_LINKS, PROFILE } from '../data/portfolio';
+---
+
+<header class="sticky top-4 z-50 mx-auto max-w-5xl px-4 sm:px-6">
+  <div
+    class="flex items-center justify-between gap-2 rounded-full border border-white/10 bg-zinc-950/75 px-2.5 py-1.5 shadow-[0_8px_30px_rgba(0,0,0,0.45)] backdrop-blur-md sm:px-3.5 sm:py-2"
+  >
+    <a
+      href="#inicio"
+      aria-label={`${PROFILE.name}, volver al inicio`}
+      translate="no"
+      class="inline-flex h-8 shrink-0 items-center justify-center rounded-full border border-white/10 bg-[#111114] px-3 font-mono text-xs font-semibold tracking-wider text-zinc-100 transition-[border-color,color] duration-200 hover:border-sky-400/50 hover:text-sky-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#09090B]"
+    >
+      {PROFILE.monogram}
+    </a>
+
+    <nav aria-label="Navegación principal" class="min-w-0">
+      <ul class="flex items-center gap-0.5 sm:gap-1.5">
+        {
+          NAV_LINKS.map((link) => (
+            <li>
+              <a
+                href={link.href}
+                data-nav-link
+                data-section-id={link.id}
+                data-active="false"
+                class="inline-flex items-center rounded-full border border-transparent px-2 py-1.5 text-[11px] font-medium whitespace-nowrap text-zinc-300 transition-[color,background-color,border-color] duration-200 hover:bg-white/5 hover:text-white data-[active=true]:border-sky-400/30 data-[active=true]:bg-sky-400/12 data-[active=true]:text-sky-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#09090B] sm:px-3.5 sm:text-sm"
+              >
+                {link.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>

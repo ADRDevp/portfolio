@@ -1,0 +1,178 @@
+---
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import { PROFILE } from '../data/portfolio';
+import Icon from './icons/Icon.astro';
+
+const hasAvatar = existsSync(join(process.cwd(), 'public', 'avatar.webp'));
+---
+
+<section id="inicio" class="scroll-mt-24 pt-12 pb-16 sm:pt-20 sm:pb-24">
+  <div class="grid grid-cols-1 items-center gap-10 md:grid-cols-[minmax(0,1fr)_auto] md:gap-12">
+    <div class="min-w-0">
+      <a
+        href={PROFILE.linkedin}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-2.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1.5 text-xs font-medium text-emerald-300 transition-[border-color,background-color,color] duration-200 hover:border-emerald-400/50 hover:bg-emerald-500/15 hover:text-emerald-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#09090B]"
+      >
+        <span class="relative flex size-2" aria-hidden="true">
+          <span
+            class="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75 motion-safe:animate-ping"
+          ></span>
+          <span class="relative inline-flex size-2 rounded-full bg-emerald-400"></span>
+        </span>
+        <span>{PROFILE.availabilityText}</span>
+      </a>
+
+      <h1
+        class="mt-6 text-4xl font-bold tracking-tight text-balance text-zinc-100 sm:text-5xl lg:text-6xl"
+      >
+        {PROFILE.name}
+      </h1>
+
+      <p class="mt-4 max-w-prose text-left text-lg leading-relaxed text-pretty text-zinc-400 sm:text-xl">
+        {PROFILE.subtitle}
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <a
+          href={PROFILE.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-full border border-white/15 bg-zinc-100 px-4 py-2 text-sm font-medium text-zinc-950 transition-[background-color,border-color] duration-200 hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#09090B]"
+        >
+          <Icon name="linkedin" class="size-4 shrink-0" />
+          <span translate="no">LinkedIn</span>
+        </a>
+
+        <a
+          href={PROFILE.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#111114] px-4 py-2 text-sm font-medium text-zinc-200 transition-[border-color,background-color,color] duration-200 hover:border-white/25 hover:bg-zinc-900 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#09090B]"
+        >
+          <Icon name="github" class="size-4 shrink-0" />
+          <span translate="no">GitHub</span>
+        </a>
+
+        <div
+          class="inline-flex max-w-full items-center rounded-full border border-white/10 bg-[#111114] transition-[border-color] duration-200 focus-within:border-sky-400/50 hover:border-white/20"
+        >
+          <button
+            type="button"
+            data-copy-email={PROFILE.email}
+            data-default-label={PROFILE.email}
+            data-copied="false"
+            aria-label={`Copiar correo electrónico ${PROFILE.email}`}
+            class="group inline-flex min-w-0 cursor-pointer items-center gap-2 rounded-l-full py-2 pr-3 pl-4 font-mono text-xs font-medium text-zinc-200 transition-[color,background-color] duration-200 hover:bg-white/5 hover:text-sky-300 data-[copied=true]:text-emerald-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#09090B] sm:text-sm"
+          >
+            <span class="inline-flex shrink-0 group-data-[copied=true]:hidden">
+              <Icon name="copy" class="size-4" />
+            </span>
+            <span class="hidden shrink-0 text-emerald-400 group-data-[copied=true]:inline-flex">
+              <Icon name="check" class="size-4" />
+            </span>
+            <span data-copy-label translate="no" class="truncate">
+              {PROFILE.email}
+            </span>
+          </button>
+
+          <span class="h-4 w-px bg-white/10" aria-hidden="true"></span>
+
+          <a
+            href={`mailto:${PROFILE.email}`}
+            aria-label={`Enviar correo electrónico a ${PROFILE.email}`}
+            title={`Abrir cliente de correo (${PROFILE.email})`}
+            class="inline-flex shrink-0 items-center justify-center rounded-r-full py-2 pr-3.5 pl-2.5 text-zinc-400 transition-[color,background-color] duration-200 hover:bg-white/5 hover:text-sky-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-400 focus-visible:ring-offset-2 focus-visible:ring-offset-[#09090B]"
+          >
+            <Icon name="mail" class="size-4" />
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="justify-self-start md:justify-self-end">
+      <div
+        class="relative size-44 overflow-hidden rounded-2xl border border-white/10 bg-[#111114] p-1.5 shadow-[0_16px_40px_rgba(0,0,0,0.45)] sm:size-52"
+      >
+        {
+          hasAvatar ? (
+            <img
+              src="/avatar.webp"
+              alt={`Fotografía profesional de ${PROFILE.name}`}
+              width="240"
+              height="240"
+              fetchpriority="high"
+              decoding="async"
+              class="h-full w-full rounded-xl object-cover"
+            />
+          ) : (
+            <div
+              role="img"
+              aria-label={`Monograma profesional de ${PROFILE.name}`}
+              class="relative flex h-full w-full flex-col items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-[#0B0B0E]"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 200 200"
+                fill="none"
+                aria-hidden="true"
+                class="h-full w-full"
+              >
+                <defs>
+                  <pattern id="avatar-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+                    <path d="M 20 0 L 0 0 0 20" stroke="#ffffff" stroke-opacity="0.05" stroke-width="1" />
+                  </pattern>
+                  <radialGradient id="avatar-glow" cx="50%" cy="35%" r="60%">
+                    <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.22" />
+                    <stop offset="100%" stop-color="#09090B" stop-opacity="0" />
+                  </radialGradient>
+                </defs>
+                <rect width="200" height="200" fill="url(#avatar-grid)" />
+                <rect width="200" height="200" fill="url(#avatar-glow)" />
+                <circle
+                  cx="100"
+                  cy="100"
+                  r="62"
+                  stroke="#38BDF8"
+                  stroke-opacity="0.28"
+                  stroke-width="1"
+                  stroke-dasharray="4 4"
+                />
+                <circle cx="100" cy="100" r="48" stroke="#FFFFFF" stroke-opacity="0.12" stroke-width="1" />
+                <path d="M16 24H28M16 24V36" stroke="#38BDF8" stroke-opacity="0.6" stroke-width="1.5" />
+                <path d="M184 24H172M184 24V36" stroke="#38BDF8" stroke-opacity="0.6" stroke-width="1.5" />
+                <path d="M16 176H28M16 176V164" stroke="#38BDF8" stroke-opacity="0.6" stroke-width="1.5" />
+                <path d="M184 176H172M184 176V164" stroke="#38BDF8" stroke-opacity="0.6" stroke-width="1.5" />
+                <text
+                  x="100"
+                  y="108"
+                  text-anchor="middle"
+                  fill="#F4F4F5"
+                  font-family="JetBrains Mono Variable, ui-monospace, monospace"
+                  font-size="40"
+                  font-weight="700"
+                  letter-spacing="4"
+                >
+                  GM
+                </text>
+                <text
+                  x="100"
+                  y="134"
+                  text-anchor="middle"
+                  fill="#38BDF8"
+                  font-family="JetBrains Mono Variable, ui-monospace, monospace"
+                  font-size="9"
+                  letter-spacing="2"
+                >
+                  BACKEND · FULL-STACK · IA
+                </text>
+              </svg>
+            </div>
+          )
+        }
+      </div>
+    </div>
+  </div>
+</section>

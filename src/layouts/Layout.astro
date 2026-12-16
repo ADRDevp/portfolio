@@ -1,0 +1,60 @@
+---
+import '@fontsource-variable/onest';
+import '@fontsource-variable/jetbrains-mono';
+import '../styles/global.css';
+import { PROFILE } from '../data/portfolio';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title = PROFILE.title, description = PROFILE.description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#09090B" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={PROFILE.name} />
+
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_DO" />
+    <meta property="og:site_name" content={PROFILE.name} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body class="min-h-screen bg-[#09090B] text-zinc-100 selection:bg-sky-400/25 selection:text-sky-200">
+    <a
+      href="#contenido-principal"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-full focus:border focus:border-sky-400/50 focus:bg-[#111114] focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-zinc-100 focus:outline-none focus:ring-2 focus:ring-sky-400 focus:ring-offset-2 focus:ring-offset-[#09090B]"
+    >
+      Saltar al contenido principal
+    </a>
+
+    <div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
+      <div class="bg-top-glow absolute inset-0"></div>
+      <div
+        class="bg-blueprint-dots absolute inset-0 [mask-image:radial-gradient(ellipse_90%_75%_at_50%_15%,#000_35%,transparent_100%)]"
+      ></div>
+    </div>
+
+    <slot />
+
+    <div id="copy-live-region" class="sr-only" aria-live="polite" aria-atomic="true"></div>
+
+    <script>
+      import '../scripts/interactions';
+    </script>
+  </body>
+</html>

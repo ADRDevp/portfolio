@@ -1,0 +1,307 @@
+---
+import type { ProjectSlug } from '../data/portfolio';
+
+interface Props {
+  slug: ProjectSlug;
+}
+
+const { slug } = Astro.props;
+---
+
+<div
+  aria-hidden="true"
+  class="relative flex h-full w-full items-center justify-center overflow-hidden bg-[#09090B]"
+>
+  {
+    slug === 'kovexo' && (
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none" class="h-full w-full">
+        <defs>
+          <pattern id="bp-kovexo" width="24" height="24" patternUnits="userSpaceOnUse">
+            <circle cx="1" cy="1" r="1" fill="#ffffff" fill-opacity="0.12" />
+          </pattern>
+          <radialGradient id="glow-kovexo" cx="50%" cy="45%" r="55%">
+            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.18" />
+            <stop offset="100%" stop-color="#09090B" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <rect width="640" height="400" fill="url(#bp-kovexo)" />
+        <rect width="640" height="400" fill="url(#glow-kovexo)" />
+
+        <text
+          x="36"
+          y="42"
+          fill="#38BDF8"
+          font-family="JetBrains Mono Variable, ui-monospace, monospace"
+          font-size="11"
+          letter-spacing="1.5"
+        >
+          ARCH // E-COMMERCE + HYBRID ML ENGINE
+        </text>
+
+        <rect x="36" y="76" width="164" height="104" rx="10" fill="#111114" stroke="#ffffff" stroke-opacity="0.16" />
+        <text x="52" y="106" fill="#F4F4F5" font-family="Onest Variable, sans-serif" font-size="14" font-weight="600">
+          Storefront & Admin
+        </text>
+        <text x="52" y="128" fill="#A1A1AA" font-family="JetBrains Mono Variable, monospace" font-size="11">
+          React + TypeScript
+        </text>
+        <rect x="52" y="146" width="84" height="18" rx="9" fill="#38BDF8" fill-opacity="0.14" stroke="#38BDF8" stroke-opacity="0.35" />
+        <text x="64" y="159" fill="#7DD3FC" font-family="JetBrains Mono Variable, monospace" font-size="10">
+          Checkout UI
+        </text>
+
+        <path d="M200 128H246" stroke="#38BDF8" stroke-opacity="0.65" stroke-width="1.75" stroke-dasharray="4 4" />
+        <circle cx="246" cy="128" r="3.5" fill="#38BDF8" />
+
+        <rect x="246" y="76" width="174" height="104" rx="10" fill="#111114" stroke="#38BDF8" stroke-opacity="0.4" />
+        <text x="262" y="106" fill="#F4F4F5" font-family="Onest Variable, sans-serif" font-size="14" font-weight="600">
+          Core API Gateway
+        </text>
+        <text x="262" y="128" fill="#A1A1AA" font-family="JetBrains Mono Variable, monospace" font-size="11">
+          Node.js / Express
+        </text>
+        <rect x="262" y="146" width="142" height="18" rx="9" fill="#10B981" fill-opacity="0.14" stroke="#10B981" stroke-opacity="0.35" />
+        <text x="274" y="159" fill="#6EE7B7" font-family="JetBrains Mono Variable, monospace" font-size="10">
+          PayPal Idempotency
+        </text>
+
+        <path d="M420 128H462" stroke="#10B981" stroke-opacity="0.65" stroke-width="1.75" />
+        <circle cx="462" cy="128" r="3.5" fill="#10B981" />
+
+        <rect x="462" y="76" width="142" height="104" rx="10" fill="#111114" stroke="#ffffff" stroke-opacity="0.16" />
+        <text x="478" y="106" fill="#F4F4F5" font-family="Onest Variable, sans-serif" font-size="14" font-weight="600">
+          State & Orders
+        </text>
+        <text x="478" y="128" fill="#A1A1AA" font-family="JetBrains Mono Variable, monospace" font-size="11">
+          Redis TTL Cart
+        </text>
+        <text x="478" y="148" fill="#A1A1AA" font-family="JetBrains Mono Variable, monospace" font-size="11">
+          PostgreSQL + Prisma
+        </text>
+
+        <path d="M333 180V226" stroke="#38BDF8" stroke-opacity="0.65" stroke-width="1.75" stroke-dasharray="4 4" />
+        <circle cx="333" cy="226" r="3.5" fill="#38BDF8" />
+
+        <rect x="116" y="226" width="408" height="126" rx="12" fill="#111114" stroke="#38BDF8" stroke-opacity="0.35" />
+        <text x="138" y="258" fill="#38BDF8" font-family="JetBrains Mono Variable, monospace" font-size="11">
+          PYTHON FASTAPI · ML RECOMMENDATION MICROSERVICE
+        </text>
+        <text x="138" y="286" fill="#F4F4F5" font-family="Onest Variable, sans-serif" font-size="15" font-weight="600">
+          Motor Híbrido: Item-Item Cosine Similarity + TF-IDF
+        </text>
+        <rect x="138" y="306" width="110" height="24" rx="6" fill="#09090B" stroke="#ffffff" stroke-opacity="0.12" />
+        <text x="153" y="322" fill="#D4D4D8" font-family="JetBrains Mono Variable, monospace" font-size="10">
+          scikit-learn
+        </text>
+        <rect x="260" y="306" width="126" height="24" rx="6" fill="#09090B" stroke="#ffffff" stroke-opacity="0.12" />
+        <text x="275" y="322" fill="#D4D4D8" font-family="JetBrains Mono Variable, monospace" font-size="10">
+          Cosine Vector
+        </text>
+        <rect x="398" y="306" width="104" height="24" rx="6" fill="#09090B" stroke="#10B981" stroke-opacity="0.3" />
+        <text x="415" y="322" fill="#6EE7B7" font-family="JetBrains Mono Variable, monospace" font-size="10">
+          Top-N Rank
+        </text>
+      </svg>
+    )
+  }
+
+  {
+    slug === 'codesync-ai' && (
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none" class="h-full w-full">
+        <defs>
+          <pattern id="bp-codesync" width="24" height="24" patternUnits="userSpaceOnUse">
+            <circle cx="1" cy="1" r="1" fill="#ffffff" fill-opacity="0.12" />
+          </pattern>
+          <radialGradient id="glow-codesync" cx="55%" cy="40%" r="55%">
+            <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.18" />
+            <stop offset="100%" stop-color="#09090B" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <rect width="640" height="400" fill="url(#bp-codesync)" />
+        <rect width="640" height="400" fill="url(#glow-codesync)" />
+
+        <text
+          x="36"
+          y="42"
+          fill="#38BDF8"
+          font-family="JetBrains Mono Variable, ui-monospace, monospace"
+          font-size="11"
+          letter-spacing="1.5"
+        >
+          REAL-TIME // CRDT + WEBRTC + GEMINI EVALUATION
+        </text>
+
+        <rect x="36" y="72" width="356" height="278" rx="12" fill="#111114" stroke="#ffffff" stroke-opacity="0.16" />
+        <rect x="36" y="72" width="356" height="34" rx="12" fill="#18181B" />
+        <text x="54" y="93" fill="#E4E4E7" font-family="JetBrains Mono Variable, monospace" font-size="11">
+          solution.ts · Monaco + Yjs CRDT
+        </text>
+        <rect x="292" y="80" width="84" height="18" rx="9" fill="#10B981" fill-opacity="0.15" stroke="#10B981" stroke-opacity="0.35" />
+        <text x="303" y="93" fill="#6EE7B7" font-family="JetBrains Mono Variable, monospace" font-size="10">
+          Synced 2ms
+        </text>
+
+        <text x="54" y="136" fill="#71717A" font-family="JetBrains Mono Variable, monospace" font-size="11">01</text>
+        <text x="82" y="136" fill="#38BDF8" font-family="JetBrains Mono Variable, monospace" font-size="12">
+          export function
+        </text>
+        <text x="200" y="136" fill="#F4F4F5" font-family="JetBrains Mono Variable, monospace" font-size="12">
+          mergeCRDT(state)
+        </text>
+
+        <text x="54" y="164" fill="#71717A" font-family="JetBrains Mono Variable, monospace" font-size="11">02</text>
+        <text x="96" y="164" fill="#D4D4D8" font-family="JetBrains Mono Variable, monospace" font-size="12">
+          const doc = new Y.Doc();
+        </text>
+
+        <text x="54" y="192" fill="#71717A" font-family="JetBrains Mono Variable, monospace" font-size="11">03</text>
+        <text x="96" y="192" fill="#D4D4D8" font-family="JetBrains Mono Variable, monospace" font-size="12">
+          socket.emit('yjs-update', delta);
+        </text>
+
+        <text x="54" y="220" fill="#71717A" font-family="JetBrains Mono Variable, monospace" font-size="11">04</text>
+        <text x="96" y="220" fill="#6EE7B7" font-family="JetBrains Mono Variable, monospace" font-size="12">
+          return evaluateWithGemini(doc);
+        </text>
+
+        <rect x="54" y="252" width="318" height="78" rx="8" fill="#09090B" stroke="#38BDF8" stroke-opacity="0.28" />
+        <text x="70" y="276" fill="#38BDF8" font-family="JetBrains Mono Variable, monospace" font-size="10">
+          GEMINI AI CODE ASSESSMENT
+        </text>
+        <text x="70" y="298" fill="#E4E4E7" font-family="Onest Variable, sans-serif" font-size="12">
+          Complejidad O(n log n) · Casos borde validados
+        </text>
+        <text x="70" y="317" fill="#A1A1AA" font-family="JetBrains Mono Variable, monospace" font-size="10">
+          Integrity guard: active · 0 tab switches
+        </text>
+
+        <rect x="412" y="72" width="192" height="126" rx="12" fill="#111114" stroke="#ffffff" stroke-opacity="0.16" />
+        <text x="428" y="102" fill="#F4F4F5" font-family="Onest Variable, sans-serif" font-size="13" font-weight="600">
+          WebRTC Mesh Stream
+        </text>
+        <text x="428" y="124" fill="#A1A1AA" font-family="JetBrains Mono Variable, monospace" font-size="10">
+          Video + Screen Share
+        </text>
+        <rect x="428" y="142" width="74" height="38" rx="6" fill="#09090B" stroke="#38BDF8" stroke-opacity="0.35" />
+        <rect x="512" y="142" width="74" height="38" rx="6" fill="#09090B" stroke="#10B981" stroke-opacity="0.35" />
+        <circle cx="465" cy="161" r="9" fill="#38BDF8" fill-opacity="0.25" />
+        <circle cx="549" cy="161" r="9" fill="#10B981" fill-opacity="0.25" />
+
+        <rect x="412" y="218" width="192" height="132" rx="12" fill="#111114" stroke="#38BDF8" stroke-opacity="0.35" />
+        <text x="428" y="248" fill="#F4F4F5" font-family="Onest Variable, sans-serif" font-size="13" font-weight="600">
+          Signaling & Persistence
+        </text>
+        <text x="428" y="274" fill="#D4D4D8" font-family="JetBrains Mono Variable, monospace" font-size="11">
+          · Socket.io Rooms
+        </text>
+        <text x="428" y="298" fill="#D4D4D8" font-family="JetBrains Mono Variable, monospace" font-size="11">
+          · Redis Pub/Sub
+        </text>
+        <text x="428" y="322" fill="#D4D4D8" font-family="JetBrains Mono Variable, monospace" font-size="11">
+          · PostgreSQL + Prisma
+        </text>
+      </svg>
+    )
+  }
+
+  {
+    slug === 'gitops-helm-app' && (
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none" class="h-full w-full">
+        <defs>
+          <pattern id="bp-gitops" width="24" height="24" patternUnits="userSpaceOnUse">
+            <circle cx="1" cy="1" r="1" fill="#ffffff" fill-opacity="0.12" />
+          </pattern>
+          <radialGradient id="glow-gitops" cx="50%" cy="50%" r="55%">
+            <stop offset="0%" stop-color="#10B981" stop-opacity="0.15" />
+            <stop offset="100%" stop-color="#09090B" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <rect width="640" height="400" fill="url(#bp-gitops)" />
+        <rect width="640" height="400" fill="url(#glow-gitops)" />
+
+        <text
+          x="36"
+          y="42"
+          fill="#38BDF8"
+          font-family="JetBrains Mono Variable, ui-monospace, monospace"
+          font-size="11"
+          letter-spacing="1.5"
+        >
+          GITOPS // DECLARATIVE RECONCILIATION LOOP
+        </text>
+
+        <rect x="36" y="96" width="152" height="106" rx="10" fill="#111114" stroke="#ffffff" stroke-opacity="0.16" />
+        <text x="54" y="128" fill="#F4F4F5" font-family="Onest Variable, sans-serif" font-size="14" font-weight="600">
+          Git Repository
+        </text>
+        <text x="54" y="150" fill="#A1A1AA" font-family="JetBrains Mono Variable, monospace" font-size="11">
+          Helm Charts
+        </text>
+        <text x="54" y="170" fill="#A1A1AA" font-family="JetBrains Mono Variable, monospace" font-size="11">
+          values.yaml
+        </text>
+
+        <path d="M188 149H236" stroke="#38BDF8" stroke-opacity="0.7" stroke-width="1.75" />
+        <circle cx="236" cy="149" r="3.5" fill="#38BDF8" />
+
+        <rect x="236" y="84" width="176" height="130" rx="12" fill="#111114" stroke="#38BDF8" stroke-opacity="0.45" />
+        <text x="254" y="114" fill="#38BDF8" font-family="JetBrains Mono Variable, monospace" font-size="10">
+          CONTROLLER
+        </text>
+        <text x="254" y="138" fill="#F4F4F5" font-family="Onest Variable, sans-serif" font-size="15" font-weight="600">
+          Argo CD Sync
+        </text>
+        <rect x="254" y="154" width="136" height="20" rx="10" fill="#10B981" fill-opacity="0.15" stroke="#10B981" stroke-opacity="0.35" />
+        <text x="268" y="168" fill="#6EE7B7" font-family="JetBrains Mono Variable, monospace" font-size="10">
+          Drift Detection: 0
+        </text>
+        <text x="254" y="196" fill="#A1A1AA" font-family="JetBrains Mono Variable, monospace" font-size="10">
+          Self-Heal: Enabled
+        </text>
+
+        <path d="M412 149H456" stroke="#10B981" stroke-opacity="0.7" stroke-width="1.75" />
+        <circle cx="456" cy="149" r="3.5" fill="#10B981" />
+
+        <rect x="456" y="72" width="148" height="256" rx="12" fill="#111114" stroke="#ffffff" stroke-opacity="0.16" />
+        <text x="472" y="102" fill="#F4F4F5" font-family="Onest Variable, sans-serif" font-size="14" font-weight="600">
+          Kubernetes
+        </text>
+        <text x="472" y="122" fill="#A1A1AA" font-family="JetBrains Mono Variable, monospace" font-size="10">
+          Cluster State
+        </text>
+
+        <rect x="472" y="142" width="116" height="44" rx="8" fill="#09090B" stroke="#10B981" stroke-opacity="0.35" />
+        <text x="484" y="162" fill="#E4E4E7" font-family="JetBrains Mono Variable, monospace" font-size="10">
+          Pod · app-v1
+        </text>
+        <text x="484" y="177" fill="#6EE7B7" font-family="JetBrains Mono Variable, monospace" font-size="9">
+          Healthy / Ready
+        </text>
+
+        <rect x="472" y="198" width="116" height="44" rx="8" fill="#09090B" stroke="#10B981" stroke-opacity="0.35" />
+        <text x="484" y="218" fill="#E4E4E7" font-family="JetBrains Mono Variable, monospace" font-size="10">
+          Pod · app-v2
+        </text>
+        <text x="484" y="233" fill="#6EE7B7" font-family="JetBrains Mono Variable, monospace" font-size="9">
+          Healthy / Ready
+        </text>
+
+        <rect x="472" y="254" width="116" height="44" rx="8" fill="#09090B" stroke="#38BDF8" stroke-opacity="0.35" />
+        <text x="484" y="274" fill="#E4E4E7" font-family="JetBrains Mono Variable, monospace" font-size="10">
+          Docker Image
+        </text>
+        <text x="484" y="289" fill="#7DD3FC" font-family="JetBrains Mono Variable, monospace" font-size="9">
+          Declarative Pull
+        </text>
+
+        <rect x="36" y="256" width="376" height="72" rx="10" fill="#111114" stroke="#ffffff" stroke-opacity="0.12" />
+        <text x="54" y="284" fill="#38BDF8" font-family="JetBrains Mono Variable, monospace" font-size="10">
+          CONTINUOUS DELIVERY STATUS
+        </text>
+        <text x="54" y="308" fill="#D4D4D8" font-family="JetBrains Mono Variable, monospace" font-size="11">
+          Desired State == Live State · Auto-Prune · Rollback Ready
+        </text>
+      </svg>
+    )
+  }
+</div>
