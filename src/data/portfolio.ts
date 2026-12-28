@@ -13,21 +13,41 @@ export interface ExperienceItem {
   highlights: readonly string[];
 }
 
-export type ProjectSlug = 'kovexo' | 'codesync-ai' | 'gitops-helm-app';
+export type ProjectSlug = 'kovexo' | 'ledgerflow-api' | 'codesync-ai' | 'gitops-helm-app';
+
+export interface TextSegment {
+  text: string;
+  kind?: 'plain' | 'code' | 'italic' | 'strong';
+}
+
+export interface ProjectHighlight {
+  label: string;
+  segments: readonly TextSegment[];
+}
+
+export interface ProjectAccessNote {
+  accountRole: string;
+  privilegedRoles: readonly [string, string];
+}
 
 export interface ProjectItem {
   slug: ProjectSlug;
   index: string;
+  badge?: string;
   shortName: string;
   title: string;
   description: string;
+  highlights?: readonly ProjectHighlight[];
   stack: readonly string[];
   imageFile: string;
   imageAlt: string;
   displayUrl: string;
   demoUrl?: string;
   videoUrl?: string;
+  swaggerUrl?: string;
+  architectureUrl?: string;
   repoUrl: string;
+  accessNote?: ProjectAccessNote;
 }
 
 export interface StackGroup {
@@ -109,8 +129,93 @@ export const PROJECTS: readonly ProjectItem[] = [
     repoUrl: 'https://github.com/ADRDevp/Kovexo',
   },
   {
-    slug: 'codesync-ai',
+    slug: 'ledgerflow-api',
     index: '02',
+    badge: '100% Backend · Arquitectura Pura',
+    shortName: 'LedgerFlow API',
+    title: 'LedgerFlow API — Motor Contable Multi-Moneda y Arquitectura REST',
+    description:
+      'API REST empresarial en Java 21 y Spring Boot diseñada bajo arquitectura de partida doble inmutable, transferencias idempotentes con locks pesimistas ordenados anti-deadlock, integración resiliente a tasas de cambio externas (Resilience4j + Redis TLS), webhooks salientes firmados con HMAC-SHA256, métricas Prometheus y documentación interactiva OpenAPI 3 / ADRs.',
+    highlights: [
+      {
+        label: 'Integridad financiera',
+        segments: [
+          { text: 'Partida doble ' },
+          { text: 'append-only', kind: 'italic' },
+          { text: ' (' },
+          { text: 'DEBIT', kind: 'code' },
+          { text: '/' },
+          { text: 'CREDIT', kind: 'code' },
+          { text: '), reversiones por asiento inverso y aritmética exacta con ' },
+          { text: 'BigDecimal', kind: 'code' },
+          { text: ' (' },
+          { text: 'RoundingMode.HALF_EVEN', kind: 'code' },
+          { text: ').' },
+        ],
+      },
+      {
+        label: 'Idempotencia y concurrencia',
+        segments: [
+          { text: 'Cabecera ' },
+          { text: 'Idempotency-Key', kind: 'code' },
+          { text: ' validada con SHA-256 (' },
+          { text: '409 Conflict', kind: 'code' },
+          { text: ' ante payload distinto) y bloqueo pesimista ordenado por ' },
+          { text: 'account.id', kind: 'code' },
+          { text: ' para evitar ' },
+          { text: 'deadlocks', kind: 'italic' },
+          { text: ' y ' },
+          { text: 'double-spending', kind: 'italic' },
+          { text: '.' },
+        ],
+      },
+      {
+        label: 'Resiliencia y seguridad',
+        segments: [
+          { text: '@CircuitBreaker', kind: 'code' },
+          { text: ' con ' },
+          { text: 'Resilience4j', kind: 'strong' },
+          { text: ' y fallback a PostgreSQL (' },
+          { text: 'stale: true', kind: 'code' },
+          { text: '), degradación elegante de Redis TLS, webhooks ' },
+          { text: 'HMAC-SHA256', kind: 'code' },
+          { text: ' tras ' },
+          { text: 'AFTER_COMMIT', kind: 'code' },
+          { text: ' y errores estandarizados ' },
+          { text: 'ProblemDetail', kind: 'code' },
+          { text: ' (RFC 7807).' },
+        ],
+      },
+    ],
+    stack: [
+      'Java 21',
+      'Spring Boot',
+      'Spring Security',
+      'JWT',
+      'PostgreSQL',
+      'Flyway',
+      'Redis',
+      'Resilience4j',
+      'OpenAPI 3',
+      'Prometheus',
+      'Docker',
+      'JUnit 5',
+    ],
+    imageFile: 'ledgerflow-api.webp',
+    imageAlt:
+      'Vista previa de LedgerFlow API en Swagger UI con endpoints REST y arquitectura contable',
+    displayUrl: 'ledgerflow-api-3fdg.onrender.com',
+    swaggerUrl: 'https://ledgerflow-api-3fdg.onrender.com/',
+    architectureUrl: 'https://github.com/ADRDevp/LedgerFlow/blob/main/docs/ARCHITECTURE.md',
+    repoUrl: 'https://github.com/ADRDevp/LedgerFlow',
+    accessNote: {
+      accountRole: 'USER',
+      privilegedRoles: ['AUDITOR', 'ADMIN'],
+    },
+  },
+  {
+    slug: 'codesync-ai',
+    index: '03',
     shortName: 'CodeSync AI',
     title: 'CodeSync AI — Plataforma Colaborativa de Entrevistas Técnicas en Tiempo Real',
     description:
@@ -137,7 +242,7 @@ export const PROJECTS: readonly ProjectItem[] = [
   },
   {
     slug: 'gitops-helm-app',
-    index: '03',
+    index: '04',
     shortName: 'GitOps Helm App',
     title: 'GitOps Helm App — Pipeline Declarativo de Entrega Continua en Kubernetes',
     description:
@@ -155,7 +260,21 @@ export const STACK_GROUPS: readonly StackGroup[] = [
   {
     domain: 'Backend & APIs',
     icon: 'server',
-    items: ['TypeScript', 'Node.js', 'Express', 'Python', 'FastAPI', 'Socket.io', 'Prisma'],
+    items: [
+      'Java 21',
+      'Spring Boot',
+      'Spring Security',
+      'JWT',
+      'Resilience4j',
+      'OpenAPI 3',
+      'TypeScript',
+      'Node.js',
+      'Express',
+      'Python',
+      'FastAPI',
+      'Socket.io',
+      'Prisma',
+    ],
   },
   {
     domain: 'Frontend',
@@ -165,12 +284,21 @@ export const STACK_GROUPS: readonly StackGroup[] = [
   {
     domain: 'Datos & ML',
     icon: 'database',
-    items: ['PostgreSQL', 'Redis', 'MariaDB', 'scikit-learn', 'Gemini API', 'Power BI'],
+    items: ['PostgreSQL', 'Flyway', 'Redis', 'MariaDB', 'scikit-learn', 'Gemini API', 'Power BI'],
   },
   {
     domain: 'DevOps & Cloud',
     icon: 'cloud',
-    items: ['Docker', 'Kubernetes', 'Helm', 'Argo CD', 'GitOps', 'Git'],
+    items: [
+      'Docker',
+      'Kubernetes',
+      'Helm',
+      'Argo CD',
+      'Prometheus',
+      'GitHub Actions',
+      'GitOps',
+      'Git',
+    ],
   },
 ] as const;
 

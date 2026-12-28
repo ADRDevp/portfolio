@@ -106,6 +106,87 @@ const { slug } = Astro.props;
   }
 
   {
+    slug === 'ledgerflow-api' && (
+      <div
+        translate="no"
+        class="relative flex h-full w-full flex-col justify-between gap-3.5 overflow-hidden bg-[#09090B] p-4 font-mono sm:p-5"
+      >
+        <div class="bg-blueprint-dots pointer-events-none absolute inset-0 opacity-60"></div>
+        <div
+          class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_75%_55%_at_50%_20%,rgba(56,189,248,0.16),transparent_70%)]"
+        ></div>
+
+        <div class="relative space-y-2 rounded-xl border border-white/10 bg-[#111114]/95 p-3">
+          <div class="flex min-w-0 items-center gap-2">
+            <span
+              class="shrink-0 rounded border border-sky-400/35 bg-sky-400/12 px-2 py-0.5 text-[10px] font-semibold tracking-wider text-sky-300"
+            >
+              POST
+            </span>
+            <span class="min-w-0 truncate text-[11px] font-medium text-zinc-100 tabular-nums">
+              /api/v1/transactions/transfers
+            </span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2 text-[10px] tabular-nums">
+            <span
+              class="rounded border border-emerald-500/35 bg-emerald-500/12 px-2 py-0.5 font-semibold text-emerald-300"
+            >
+              200 OK
+            </span>
+            <span class="rounded border border-white/10 bg-[#09090B] px-2 py-0.5 text-zinc-300">
+              Idempotency-Key
+            </span>
+            <span class="text-zinc-400">sha256:9f4a…c21e</span>
+          </div>
+        </div>
+
+        <div class="relative flex flex-1 flex-col justify-center gap-2">
+          <div class="rounded-xl border border-white/10 bg-[#111114]/95 px-3 py-2.5">
+            <p class="text-[11px] font-semibold text-zinc-100">Swagger UI / REST</p>
+            <p class="mt-0.5 text-[10px] text-zinc-400">OpenAPI 3 · JWT · RFC 7807</p>
+          </div>
+
+          <div class="flex justify-center text-[11px] leading-none text-sky-400/80">↓</div>
+
+          <div class="rounded-xl border border-sky-400/40 bg-[#111114] px-3 py-2.5 shadow-[0_0_24px_rgba(56,189,248,0.08)]">
+            <div class="flex items-center justify-between gap-2">
+              <p class="min-w-0 truncate text-[11px] font-semibold text-zinc-100">
+                LedgerFlow API (Java 21)
+              </p>
+              <span class="shrink-0 size-1.5 rounded-full bg-emerald-400"></span>
+            </div>
+            <p class="mt-0.5 text-[10px] text-sky-300/90">
+              Spring Boot · BigDecimal · Locks ordenados
+            </p>
+          </div>
+
+          <div class="flex justify-center text-[11px] leading-none text-emerald-400/80">↓</div>
+
+          <div class="grid grid-cols-1 gap-2 sm:grid-cols-2">
+            <div class="min-w-0 rounded-xl border border-white/10 bg-[#111114]/95 px-3 py-2">
+              <p class="text-[10px] font-semibold text-zinc-100">
+                PostgreSQL · Redis · FX API
+              </p>
+              <p class="mt-0.5 text-[10px] leading-snug text-zinc-400">
+                Partida doble · Flyway · Resilience4j
+              </p>
+            </div>
+            <div class="min-w-0 rounded-xl border border-emerald-500/25 bg-[#111114]/95 px-3 py-2">
+              <p class="text-[10px] font-semibold text-emerald-200">
+                Webhooks HMAC-SHA256
+              </p>
+              <p class="mt-0.5 text-[10px] leading-snug text-zinc-400">
+                AFTER_COMMIT · Prometheus
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    )
+  }
+
+  {
     slug === 'codesync-ai' && (
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" fill="none" class="h-full w-full">
         <defs>
