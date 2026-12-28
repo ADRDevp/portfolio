@@ -206,8 +206,8 @@ export const PROJECTS: readonly ProjectItem[] = [
       'Vista previa de LedgerFlow API en Swagger UI con endpoints REST y arquitectura contable',
     displayUrl: 'ledgerflow-api-3fdg.onrender.com',
     swaggerUrl: 'https://ledgerflow-api-3fdg.onrender.com/',
-    architectureUrl: 'https://github.com/ADRDevp/LedgerFlow/blob/main/docs/ARCHITECTURE.md',
-    repoUrl: 'https://github.com/ADRDevp/LedgerFlow',
+    architectureUrl: 'https://github.com/ADRDevp/LedgerFlow-API/blob/main/docs/ARCHITECTURE.md',
+    repoUrl: 'https://github.com/ADRDevp/LedgerFlow-API',
     accessNote: {
       accountRole: 'USER',
       privilegedRoles: ['AUDITOR', 'ADMIN'],
